@@ -51,7 +51,8 @@ _Optional features, enabled with --enable-FEATURE and disabled with --disable-FE
 *   xen-pci-passthrough    PCI passthrough support for Xen
 *   brlapi          BrlAPI (Braile)
 *   curl            curl connectivity
-*   membarrier      membarrier system call (for Linux 4.14+ or Windows)
+* membarrier = membarrier system call (for Linux 4.14+ or Windows)
+  * [Patch](https://lists.gnu.org/archive/html/qemu-devel/2018-03/msg02748.html) "Actually enable the global memory barriers if supported by the OS. Because only recent versions of Linux include the support, they are disabled by default.  Note that it also has to be disabled for QEMU to run under Wine."
 *   fdt             fdt device tree
 *   bluez           bluez stack connectivity
 *   kvm             KVM acceleration support
@@ -78,7 +79,9 @@ _Optional features, enabled with --enable-FEATURE and disabled with --disable-FE
 *   vhost-crypto    vhost-user-crypto backend support
 *   vhost-kernel    vhost kernel backend support
 *   vhost-user      vhost-user backend support
-*   spice           spice
+* spice
+  * REQ libspice-protocol-dev libspice-server-dev
+  * Enable built-in SPICE server.
 *   rbd             rados block device (rbd)
 *   libiscsi        iscsi support
 *   libnfs          nfs support
