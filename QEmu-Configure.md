@@ -1,5 +1,8 @@
 When building QEmu from source, you must first run 'configure' to set up the build. This script is not documented, so I've accumulated some info here.
 
+I don't know what the recommended config options are, but I use this:
+`./configure --enable-hax --enable-membarrier --enable-spice --enable-libusb --enable-gnutls --enable-gcrypt`
+
 REQ = Build requirements
 
 ## Optional Features
@@ -19,8 +22,10 @@ _Optional features, enabled with --enable-FEATURE and disabled with --disable-FE
 * sparse = sparse checker
   * [Ref](https://lists.gnu.org/archive/html/qemu-devel/2008-10/msg00275.html) "This adds support for running the sparse checker during the build process.  Left it off by default for now, build becomes very noisy with sparse checking turned on as it has to complain alot (partly even in the system headers!).  The qemu code base needs quite some cleanups before we should consider turning it on by default."
 
-*   gnutls          GNUTLS cryptography support
-*   nettle          nettle cryptography support
+* gnutls = GNUTLS cryptography support
+  * Use GnuTLS for VNC and other things.
+* nettle = nettle cryptography support
+  * Crypto support via the nettle library. This _should_ include XTS, but doesn't on my system.
 * crypto-afalg = Linux AF_ALG crypto backend driver
   * Better crypto performance, but only in some cases.
 * gcrypt = libgcrypt cryptography support
