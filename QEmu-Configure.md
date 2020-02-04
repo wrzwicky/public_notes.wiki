@@ -8,8 +8,9 @@ _Optional features, enabled with --enable-FEATURE and disabled with --disable-FE
 * linux-user - all linux usermode emulation targets
 * bsd-user - all BSD usermode emulation targets
 * docs - build documentation
-* guest-agent - build the QEMU Guest Agent
-* guest-agent-msi - build guest agent Windows MSI installation package
+* guest-agent = build the QEMU Guest Agent
+  * [Docs](https://wiki.qemu.org/Features/GuestAgent) "Implement support for QMP commands and events that terminate and originate respectively within the guest using an agent built as part of QEMU."
+* guest-agent-msi = build guest agent Windows MSI installation package
 * pie - Position Independent Executables
 * modules - modules support (non-Windows)
 * debug-tcg - TCG debugging (default is disabled)
@@ -20,6 +21,8 @@ _Optional features, enabled with --enable-FEATURE and disabled with --disable-FE
 
 *   gnutls          GNUTLS cryptography support
 *   nettle          nettle cryptography support
+* crypto-afalg = Linux AF_ALG crypto backend driver
+  * Better crypto performance, but only in some cases.
 * gcrypt = libgcrypt cryptography support
   * REQ libgcrypt20-dev
   * Looks like it adds support for crypto CPU instructions. Was actually mandatory in earlier versions.
@@ -99,8 +102,11 @@ _Optional features, enabled with --enable-FEATURE and disabled with --disable-FE
   * for reading bzip2-compressed dmg images
 * lzfse = support of lzfse compression library
   * for reading lzfse-compressed dmg images
-*   seccomp         seccomp support
-*   coroutine-pool  coroutine freelist (better performance)
+* seccomp = seccomp support
+  * Enable support for seccomp enhanced security.
+* coroutine-pool = coroutine freelist (better performance)
+  * [Description](http://blog.vmsplice.net/2014/01/coroutines-in-qemu-basics.html)
+  * Co-routines are used internally; this helps performance.
 *   glusterfs       GlusterFS backend
 *   tpm             TPM support
 *   libssh          ssh block device support
@@ -125,7 +131,6 @@ _Optional features, enabled with --enable-FEATURE and disabled with --disable-FE
 *   qed             qed image format support
 *   parallels       parallels image format support
 *   sheepdog        sheepdog block driver support
-*   crypto-afalg    Linux AF_ALG crypto backend driver
 *   capstone        capstone disassembler support
 *   debug-mutex     mutex debugging support
 *   libpmem         libpmem support
