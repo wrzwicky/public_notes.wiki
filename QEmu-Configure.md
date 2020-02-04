@@ -83,12 +83,16 @@ _Optional features, enabled with --enable-FEATURE and disabled with --disable-FE
   * REQ libspice-protocol-dev libspice-server-dev
   * Enable built-in SPICE server.
 *   rbd             rados block device (rbd)
-*   libiscsi        iscsi support
-*   libnfs          nfs support
+* libiscsi = iscsi support
+  * REQ libiscsi-dev
+* libnfs = nfs support
+  * REQ libnfs-dev
 *   smartcard       smartcard support (libcacard)
-*   libusb          libusb (for usb passthrough)
+* libusb = libusb (for usb passthrough)
+  * REQ libusb-1.0-0-dev libusbredirparser-dev
 *   live-block-migration   Block migration in the main migration stream
-*   usb-redir       usb network redirection support
+* usb-redir = usb network redirection support
+  * Auto enabled if libusb enabled.
 *   lzo             support of lzo compression library
 *   snappy          support of snappy compression library
 * bzip2 = support of bzip2 compression library
