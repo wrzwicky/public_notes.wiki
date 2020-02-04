@@ -1,6 +1,7 @@
 When building QEmu from source, you must first run 'configure' to set up the build. This script is not documented, so I've accumulated some info here.
 
 I don't know what the recommended config options are, but I use this:
+
 `./configure --enable-hax --enable-membarrier --enable-spice --enable-libusb --enable-gnutls --enable-gcrypt`
 
 REQ = Build requirements
